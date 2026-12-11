@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ashare-bt"
+version = "0.1.0"
+description = "Honest, look-ahead-free A-share event-driven backtest engine and factor testing toolkit (T+1, board-aware price limits, stamp duty cutover, Newey-West HAC, Deflated Sharpe)."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+authors = [
+    { name = "Remuk" }
+]
+keywords = ["quant", "backtest", "a-share", "china-stock", "multi-factor", "finance"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Financial and Insurance Industry",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Office/Business :: Financial :: Investment",
+]
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.0",
+    "scipy>=1.11",
+    "statsmodels>=0.14",
+]
+
+[project.optional-dependencies]
+parquet = ["pyarrow>=15.0"]
+akshare = ["akshare>=1.14"]
+tushare = ["tushare>=1.4"]
+viz = ["matplotlib>=3.8"]
+dev = ["pytest>=8.0", "matplotlib>=3.8"]
+all = ["pyarrow>=15.0", "akshare>=1.14", "tushare>=1.4", "matplotlib>=3.8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
