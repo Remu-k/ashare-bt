@@ -52,6 +52,18 @@ class BacktestResult:
         rep["annual_turnover"] = float(turnover / n_years) if n_years and n_years > 0 else float("nan")
         return rep
 
+    def plot(
+        self,
+        benchmark_nav: pd.Series | None = None,
+        *,
+        title: str = "A 股策略回测净值与动态回撤",
+        save_path: str | None = None,
+    ):
+        """Plot cumulative NAV and drawdown (requires ``ashare-bt[viz]``)."""
+        from ashare_bt.plotting import plot_nav_drawdown
+
+        return plot_nav_drawdown(self, benchmark_nav=benchmark_nav, title=title, save_path=save_path)
+
 
 class BacktestEngine:
     """Event-driven daily backtest engine with realistic A-share rules.

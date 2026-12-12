@@ -10,5 +10,7 @@ build/
 .env
 data_cache/
 output/
+site/
 *.parquet
 *.png
+!docs/assets/*.png

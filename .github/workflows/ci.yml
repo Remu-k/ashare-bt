@@ -31,6 +31,11 @@ jobs:
       - name: Run unit tests
         run: pytest -v
 
+      - name: Verify CLI commands
+        run: |
+          ashare-bt selftest
+          ashare-bt demo --no-plot
+
       - name: Verify non-ASCII path & offline quickstart
         shell: python
         run: |

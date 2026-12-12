@@ -4,20 +4,22 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ashare-bt"
-version = "0.1.0"
+version = "0.2.0"
 description = "Honest, look-ahead-free A-share event-driven backtest engine and factor testing toolkit (T+1, board-aware price limits, stamp duty cutover, Newey-West HAC, Deflated Sharpe)."
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.11"
 authors = [
-    { name = "Remuk" }
+    { name = "Remu-k" }
 ]
-keywords = ["quant", "backtest", "a-share", "china-stock", "multi-factor", "finance"]
+keywords = ["quant", "backtest", "a-share", "china-stock", "multi-factor", "finance", "deflated-sharpe"]
 classifiers = [
-    "Development Status :: 3 - Alpha",
+    "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
     "Intended Audience :: Financial and Insurance Industry",
+    "Intended Audience :: Education",
     "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
@@ -31,11 +33,20 @@ dependencies = [
     "statsmodels>=0.14",
 ]
 
+[project.urls]
+Homepage = "https://github.com/Remu-k/ashare-bt"
+Repository = "https://github.com/Remu-k/ashare-bt"
+Issues = "https://github.com/Remu-k/ashare-bt/issues"
+
+[project.scripts]
+ashare-bt = "ashare_bt.cli:main"
+
 [project.optional-dependencies]
 parquet = ["pyarrow>=15.0"]
 akshare = ["akshare>=1.14"]
 tushare = ["tushare>=1.4"]
 viz = ["matplotlib>=3.8"]
+docs = ["mkdocs>=1.6", "mkdocs-material>=9.5"]
 dev = ["pytest>=8.0", "matplotlib>=3.8"]
 all = ["pyarrow>=15.0", "akshare>=1.14", "tushare>=1.4", "matplotlib>=3.8"]
 

@@ -1,0 +1,18 @@
+site_name: ashare-bt
+site_description: 不做自欺欺人的 A 股回测引擎与因子检验工具包
+repo_url: https://github.com/Remu-k/ashare-bt
+repo_name: Remu-k/ashare-bt
+
+theme:
+  name: material
+  language: zh
+  features:
+    - navigation.sections
+    - content.code.copy
+
+nav:
+  - 首页: index.md
+  - A 股交易规则建模: rules.md
+  - 因子检验与防过拟合: factors.md
+  - 数据源与 PIT 对齐: data.md
+  - 常见问题与合规声明: faq.md
